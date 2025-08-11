@@ -71,30 +71,31 @@ export default function Home() {
     }, [tasks]);
 
   return (
-    <div className="min-h-screen flex justify-center px-4 py-8 bg-white text-gray-500">
-      <div className="w-full max-w-xl">
-          <Header total={stats.total} doneCount={stats.done} filter={filter} onFilterChange={setFilter} />
+      <ClientOnlyWrapper>
+          <div className="min-h-screen flex justify-center px-4 py-8 bg-white text-gray-500">
+              <div className="w-full max-w-xl">
+                  <Header total={stats.total} doneCount={stats.done} filter={filter} onFilterChange={setFilter} />
 
-          <TaskForm
-              initialTask={editingTask}
-              onCancel={() => setEditingTask(null)}
-              onSubmit={onSaveTask}
-          />
-
-          {isLoading ? (
-                <div className="text-center text-gray-500 py-8">Loading tasks...</div>
-          ) : (
-              <ClientOnlyWrapper>
-                  <TaskList
-                      tasks={tasks}
-                      filter={filter}
-                      onToggle={onToggleTask}
-                      onEdit={(task: Task) => setEditingTask(task)}
-                      onDelete={onDelete}
+                  <TaskForm
+                      initialTask={editingTask}
+                      onCancel={() => setEditingTask(null)}
+                      onSubmit={onSaveTask}
                   />
-              </ClientOnlyWrapper>
-          )}
-      </div>
-    </div>
+
+                  {isLoading ? (
+                      <div className="text-center text-gray-500 py-8">Loading tasks...</div>
+                  ) : (
+
+                      <TaskList
+                          tasks={tasks}
+                          filter={filter}
+                          onToggle={onToggleTask}
+                          onEdit={(task: Task) => setEditingTask(task)}
+                          onDelete={onDelete}
+                      />
+                  )}
+              </div>
+          </div>
+      </ClientOnlyWrapper>
   );
 }
