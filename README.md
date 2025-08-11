@@ -2,6 +2,17 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+First, make sure you have the following prerequisites installed:
+- [Node.js](https://nodejs.org) (version 20.17 or later)
+- A package manager like [npm](https://www.npmjs.com/)
+
+Then, you can install the dependencies:
+
+```bash
+npm install
+```
+
+
 First, run the development server:
 
 ```bash
