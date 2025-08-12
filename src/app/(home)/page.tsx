@@ -1,5 +1,5 @@
 "use client";
-import {useCallback, useEffect, useMemo, useState} from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import TaskList from "@/components/TaskList";
 import Header from "@/components/Header";
@@ -8,6 +8,7 @@ import ClientOnlyWrapper from "@/components/ClientOnlyWrapper";
 import { generateId } from "@/utils";
 
 import {Task, TaskFilter} from "@/shared/types/task";
+
 import {STORAGE_KEYS} from "@/constants";
 
 export default function Home() {
@@ -72,7 +73,7 @@ export default function Home() {
 
   return (
       <ClientOnlyWrapper>
-          <div className="min-h-screen flex justify-center px-4 py-8 bg-white text-gray-500">
+          <div className="min-h-screen flex justify-center px-4 py-8 bg-slate-950 text-white">
               <div className="w-full max-w-xl">
                   <Header total={stats.total} doneCount={stats.done} filter={filter} onFilterChange={setFilter} />
 

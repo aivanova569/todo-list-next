@@ -1,5 +1,4 @@
 "use client";
-
 import React, { useEffect, useRef } from "react";
 
 import { Task } from "@/shared/types/task";
@@ -53,13 +52,13 @@ const TaskForm = ({ initialTask = null, onCancel = () => {}, onSubmit }: TaskFor
     }, [initialTask]);
 
     return (
-        <form onSubmit={handleSubmit} className="w-full bg-white border border-gray-200 rounded-xl p-4 shadow-sm transition-colors">
+        <form onSubmit={handleSubmit} className="w-full bg-slate-800 rounded-xl p-4 transition-colors">
             <div className="flex flex-col sm:flex-row gap-3">
                 <input
                     type="text"
                     placeholder="Title"
                     ref={inputRef}
-                    className="flex-1 rounded-lg border border-gray-300 px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                    className="flex-1 rounded-lg border border-violet-600 px-3 py-2 outline-none focus:ring-2 focus:ring-violet-600 focus:border-violet-600 transition"
                     aria-label="Task title"
                     required
                 />
@@ -68,14 +67,14 @@ const TaskForm = ({ initialTask = null, onCancel = () => {}, onSubmit }: TaskFor
                         <button
                             type="button"
                             onClick={onResetForm}
-                            className="rounded-lg px-4 py-2 border border-gray-300 hover:bg-gray-50 transition"
+                            className="rounded-lg px-4 py-2 border border-purple-300 hover:bg-purple-100 text-purple-300 transition"
                         >
                             Cancel
                         </button>
                     )}
                     <button
                         type="submit"
-                        className="rounded-lg px-4 py-2 bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 transition"
+                        className="rounded-lg px-4 py-2 bg-purple-400 text-white hover:bg-purple-700 active:bg-purple-800 transition"
                     >
                         {isEditing ? "Save" : "+ Add"}
                     </button>
@@ -85,7 +84,7 @@ const TaskForm = ({ initialTask = null, onCancel = () => {}, onSubmit }: TaskFor
                 <textarea
                     placeholder="Description (optional)"
                     ref={descriptionRef}
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition resize-none"
+                    className="w-full rounded-lg border border-violet-600 px-3 py-2 outline-none focus:ring-2 focus:ring-violet-600 focus:border-violet-600 transition resize-none"
                     aria-label="Task description"
                 />
             </div>

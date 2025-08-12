@@ -15,7 +15,7 @@ const buttons: Array<{ key: TaskFilter; label: string }> = [
 
 const TaskFilters = ({ current, onChange }: TaskFiltersProps) => {
     return (
-        <div className="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-xl p-1 shadow-sm">
+        <div className="inline-flex items-center gap-2 bg-slate-800 rounded-xl p-1 shadow-sm">
             {buttons.map(({ key, label }) => {
                 const isActive = current === key;
                 return (
@@ -23,8 +23,8 @@ const TaskFilters = ({ current, onChange }: TaskFiltersProps) => {
                         key={key}
                         onClick={() => onChange(key)}
                         className={`px-3 py-1.5 rounded-lg text-sm transition-colors cursor-pointer ${isActive
-                            ? "bg-blue-600 text-white"
-                            : "text-gray-700 hover:bg-gray-100"
+                            ? "bg-purple-400 text-white"
+                            : "text-violet-500 hover:bg-purple-200"
                         }`}
                     >
                         {label}
